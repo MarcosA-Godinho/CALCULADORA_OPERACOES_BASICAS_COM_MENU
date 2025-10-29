@@ -1,3 +1,4 @@
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -7,49 +8,88 @@ public class Main {
 
         Calculadora calculadora; // CRIAÇÃO DE UMA VARIAVEL TIPO CALCULADORA
         calculadora = new Calculadora();
-        int parcelaA;
-        int parcelaB;
-        int resultado;
+        double numeroA;
+        double numeroB;
+        double resultado;
         final int ADICAO = 1;
         final int SUBTRACAO = 2;
-
+        final int MULTIPLICACAO = 3;
+        final int DIVISAO = 4;
+        final int MENU = 6;
 
         int OPCAO_ESCOLHIDA = 0;
 
         Scanner sc = new Scanner(System.in);
 
-        while (OPCAO_ESCOLHIDA != 3) {
+        while (OPCAO_ESCOLHIDA != 5) {
 
             System.out.println("**************************");
             System.out.println("* ESCOLHA UMA OPÇÃO:     *");
             System.out.println("* 1 - ADIÇÃO             *");
             System.out.println("* 2 - SUBTRAÇÃO          *");
-            System.out.println("* 3 - SAIR DO PROGRAMA   *");
+            System.out.println("* 3 - MULTIPLICAÇÃO      *");
+            System.out.println("* 4 - DIVISÃO            *");
+            System.out.println("* 5 - SAIR DO PROGRAMA   *");
             System.out.println("**************************");
             OPCAO_ESCOLHIDA = sc.nextInt();
+            //System.out.println("VOCÊ ESCOLHEU A OPÇÃO: " + OPCAO_ESCOLHIDA);
 
             if (OPCAO_ESCOLHIDA == ADICAO) {
-                System.out.println("OPÇÃO ESCOLHIDA: " + OPCAO_ESCOLHIDA);
-                System.out.print("Informe o valor da parcela A: ");
-                parcelaA = sc.nextInt();
-                System.out.print("Informe o valor da parcela B: ");
-                parcelaB = sc.nextInt();
+                System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO : " + OPCAO_ESCOLHIDA);
+                System.out.println("\nSEJA BEM VINDO A CALCULADORA SOMA!");
+                System.out.print("\nInforme o valor do primeira parcela: ");
+                numeroA = sc.nextDouble();
+                System.out.print("Informe o valor da segunda parcela: ");
+                numeroB = sc.nextDouble();
 
-                resultado = calculadora.somaInteiros(parcelaA, parcelaB);
-                System.out.println("\n " + parcelaA + " + " + parcelaB + " = " + resultado + "\n");
+                resultado = calculadora.somaNumeros(numeroA, numeroB);
+                System.out.println("\nSEGUE RESULTADO DA SUA OPERAÇÃO");
+                System.out.println(" >>> " + numeroA + " + " + numeroB + " = " + resultado + "\n");
+
+                //System.out.println("DESEJA VOLTAR AO MENU INICIAL?");
+                //MENU = sc.nextInt();
 
             } else if (OPCAO_ESCOLHIDA == SUBTRACAO) {
-                System.out.println("Informe o valor da parcela A: ");
-                parcelaA = sc.nextInt();
+                System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
+                System.out.println("\nSEJA BEM VINDO A CALCULADORA DE SUBTRAÇÃO!");
+                System.out.println("\nInforme o valor do minuendo: ");
+                numeroA = sc.nextInt();
 
-                System.out.println("Informe o valor da parcela B: ");
-                parcelaB = sc.nextInt();
+                System.out.println("Informe o valor do subtraendo: ");
+                numeroB = sc.nextInt();
 
-                resultado = calculadora.subtracaoInteiros(parcelaA, parcelaB);
-                System.out.println("\n " + parcelaA + " - " + parcelaB + " = " + resultado + "\n");
+                resultado = calculadora.subtracaoNumeros(numeroA, numeroB);
+                System.out.println("\nSEGUE RESULTADO DA SUA OPERAÇÃO");
+                System.out.println(" >>> " + numeroA + " - " + numeroB + " = " + resultado + "\n");
 
+            } else if (OPCAO_ESCOLHIDA == MULTIPLICACAO) {
+                System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
+                System.out.println("\nSEJA BEM VINDO A CALCULADORA DE MULTIPLICAÇÃO!");
+                System.out.println("\nInforme o primeiro fator: ");
+                numeroA = sc.nextDouble();
+
+                System.out.println("Informe o valor do segundo fator: ");
+                numeroB = sc.nextDouble();
+
+                resultado = calculadora.multiplicacaoNumeros(numeroA, numeroB);
+                System.out.println("\nSEGUE RESULTADO DA SUA OPERAÇÃO");
+                System.out.println(" >>> " + numeroA + " X " + numeroB + " = " + resultado + "\n");
+
+            } else if (OPCAO_ESCOLHIDA == DIVISAO) {
+                System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
+                System.out.println("\nSEJA BEM VINDO A CALCULADORA DE DIVISÃO!");
+                System.out.println("\nInforme o dividendo: ");
+                numeroA = sc.nextDouble();
+
+                System.out.println("Informe o divisor: ");
+                numeroB = sc.nextDouble();
+
+                resultado = calculadora.divisaoNumeros(numeroA, numeroB);
+                System.out.println("\nSEGUE RESULTADO DA SUA OPERAÇÃO");
+                System.out.println(" >>> " + numeroA + "/" + numeroB + " = " + resultado + "\n");
             }
-
+            System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
+            System.out.println("ATÉ A PROXIMA!");
         }
     }
 }
