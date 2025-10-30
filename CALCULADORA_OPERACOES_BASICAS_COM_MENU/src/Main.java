@@ -15,13 +15,15 @@ public class Main {
         final int SUBTRACAO = 2;
         final int MULTIPLICACAO = 3;
         final int DIVISAO = 4;
-        final int MENU = 6;
+        final int SAIR = 5;
+        final int MENU = 1;
+        boolean ativo = true;
 
         int OPCAO_ESCOLHIDA = 0;
 
         Scanner sc = new Scanner(System.in);
 
-        while (OPCAO_ESCOLHIDA != 5) {
+        while (OPCAO_ESCOLHIDA != 5 && ativo) {
 
             System.out.println("**************************");
             System.out.println("* ESCOLHA UMA OPÇÃO:     *");
@@ -45,9 +47,6 @@ public class Main {
                 resultado = calculadora.somaNumeros(numeroA, numeroB);
                 System.out.println("\nSEGUE RESULTADO DA SUA OPERAÇÃO");
                 System.out.println(" >>> " + numeroA + " + " + numeroB + " = " + resultado + "\n");
-
-                //System.out.println("DESEJA VOLTAR AO MENU INICIAL?");
-                //MENU = sc.nextInt();
 
             } else if (OPCAO_ESCOLHIDA == SUBTRACAO) {
                 System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
@@ -87,9 +86,28 @@ public class Main {
                 resultado = calculadora.divisaoNumeros(numeroA, numeroB);
                 System.out.println("\nSEGUE RESULTADO DA SUA OPERAÇÃO");
                 System.out.println(" >>> " + numeroA + "/" + numeroB + " = " + resultado + "\n");
+            } else if (OPCAO_ESCOLHIDA == SAIR) {
+                System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
+                System.out.println("ATÉ A PROXIMA!");
+                ativo = false;
+            } else {
+                System.out.println("\nOPÇÃO INVÁLIDA! Por favor, escolha uma opção de 1 a 5!");
             }
-            System.out.println("\nVOCÊ ESCOLHEU A OPÇÃO " + OPCAO_ESCOLHIDA);
-            System.out.println("ATÉ A PROXIMA!");
+            if (OPCAO_ESCOLHIDA >= ADICAO && OPCAO_ESCOLHIDA <= DIVISAO) {
+
+                int continuar;
+                System.out.println("*********************");
+                System.out.println("DESEJA VOLTAR AO MENU INICIAL?");
+                System.out.println("DIGITE 1 PARA SIM OU 2 PARA NÃO.");
+                continuar = sc.nextInt();
+                if (continuar == 1) {
+                    ativo = true; //>>FARÁ CONTINUAR O LOOP E VAI VOLTAR AO MENU
+                } else {
+                    ativo = false; //>>ENCERRARÁ O LOOP E FECHANDO O PROGRAMA
+                    System.out.println("ATÉ A PROXIMA!");
+                }
+            }
         }
+        sc.close(); // FECHA O SCANNER
     }
 }
